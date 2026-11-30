@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendario dell'Avvento – Estrazione</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b2219; --panel:#123426; --panel2:#1a4433; --line:#2a5a45;
+    --text:#fbf7ef; --muted:#b5c9bd; --gold:#f2c14e; --gold2:#ffe08a;
+    --red:#d6303a; --red2:#ff5a5f; --green:#3fae6a; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(900px 500px at 50% -5%,rgba(214,48,58,.28) 0%,transparent 70%),
+      radial-gradient(1200px 700px at 50% 0%,#174a35 0%,var(--bg) 65%) fixed;
+    background-color:var(--bg);
+    color:var(--text); min-height:100vh; overflow-x:hidden;
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1}
+
+  /* string of lights */
+  .lights{position:relative;height:26px;overflow:hidden}
+  .lights::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:#0d1a13;border-radius:2px;transform:rotate(-.3deg)}
+  .lights i{position:absolute;inset:0;background-repeat:repeat-x;background-size:96px 26px}
+  .lights .l1{background-image:radial-gradient(circle at 12px 14px,var(--red2) 5px,transparent 6px),radial-gradient(circle at 60px 14px,var(--gold2) 5px,transparent 6px);animation:tw 1.6s infinite alternate}
+  .lights .l2{background-image:radial-gradient(circle at 36px 14px,#6be08f 5px,transparent 6px),radial-gradient(circle at 84px 14px,#8ec5ff 5px,transparent 6px);animation:tw 1.6s .8s infinite alternate}
+  @keyframes tw{from{opacity:1;filter:drop-shadow(0 0 6px currentColor)}to{opacity:.35}}
+
+  header{text-align:center;padding:14px 16px 4px}
+  header h1{margin:0;font-size:clamp(1.8rem,4.4vw,2.9rem);letter-spacing:.01em;font-family:Georgia,"Times New Roman",serif;font-weight:700}
+  header h1 .g{color:var(--gold)}
+  header p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+  #warn{display:none;max-width:900px;margin:12px auto 0;padding:10px 14px;border-radius:10px;
+    background:#4a1a1f;border:1px solid var(--red2);font-size:.9rem;text-align:center}
+  main{
+    display:grid;grid-template-columns:290px minmax(0,1fr) 340px;gap:20px;
+    max-width:1320px;margin:0 auto;padding:18px 20px 30px;align-items:start;
+  }
+  .panel{background:rgba(18,52,38,.92);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
+  .panel::before{ /* ribbon */
+    content:"";position:absolute;top:-1px;left:22px;width:34px;height:10px;border-radius:0 0 6px 6px;background:var(--red);
+  }
+  .panel h2{margin:0 0 12px;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+  .badge{background:var(--panel2);color:var(--muted);font-size:.8rem;padding:2px 9px;border-radius:99px;font-weight:500}
+  .field{display:flex;gap:8px}
+  input[type=text],textarea,select{
+    width:100%;background:#0a1d15;border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none;
+  }
+  input[type=text]:focus,textarea:focus,select:focus{border-color:var(--gold)}
+  textarea{min-height:110px;resize:vertical;margin-top:8px}
+  .btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;white-space:nowrap}
+  .btn:hover:not(:disabled){border-color:var(--gold)}
+  .btn.gold{background:var(--gold);color:#2a1a00;border-color:var(--gold);font-weight:700}
+  .btn.ghost{background:transparent}
+  .btn.danger{color:var(--red2)}
+  .btn.small{padding:5px 9px;font-size:.85rem}
+  details{margin-top:10px;color:var(--muted);font-size:.9rem}
+  details summary{cursor:pointer}
+  details .btn{margin-top:8px}
+  ul.names{list-style:none;margin:14px 0 10px;padding:0;max-height:52vh;overflow:auto}
+  ul.names li{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--line)}
+  ul.names li .n{flex:1;overflow-wrap:anywhere}
+  .side{display:flex;flex-direction:column;gap:20px;min-width:0}
+  ol.rank{list-style:none;margin:0;padding:0}
+  ol.rank li{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line)}
+  ol.rank li:last-child{border-bottom:none}
+  ol.rank .pos{min-width:1.8em;text-align:center;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  ol.rank .rn{flex:1;font-weight:600;overflow-wrap:anywhere}
+  ol.rank .w{font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+  ol.rank li.zero .rn,ol.rank li.zero .w{color:var(--muted);font-weight:500}
+  ol.rank li.first{background:rgba(242,193,78,.1);border-radius:8px}
+  ul.names li.out .n{color:var(--muted);text-decoration:line-through}
+  .tag{font-size:.72rem;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:1px 7px;white-space:nowrap}
+  .x{background:none;border:none;color:var(--muted);font-size:1.1rem;line-height:1;padding:2px 6px;border-radius:6px}
+  .x:hover:not(:disabled){color:var(--red2);background:var(--panel2)}
+  .empty{color:var(--muted);font-size:.9rem;padding:10px 4px}
+
+  .stage{display:flex;flex-direction:column;align-items:center;gap:16px;padding:4px 0}
+  /* advent doors */
+  .cal{width:min(720px,100%)}
+  .cal-title{color:var(--muted);font-size:.85rem;margin:0 0 6px;text-align:center}
+  .doors{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+  .door{
+    position:relative;aspect-ratio:1/1.1;border-radius:8px;border:1px solid #6b1c22;
+    background:linear-gradient(160deg,#c42a33,#8e1a22);color:#fff3d6;font-weight:800;font-size:.95rem;
+    display:flex;align-items:center;justify-content:center;padding:0;
+    box-shadow:inset 0 0 0 2px rgba(255,224,138,.18);transition:transform .12s;
+  }
+  .door:nth-child(3n+2){background:linear-gradient(160deg,#25845a,#145637);border-color:#0d3a25}
+  .door:nth-child(4n+3){background:linear-gradient(160deg,#d6a63a,#9c7420);border-color:#6b4f12;color:#2a1a00}
+  .door:hover:not(:disabled){transform:translateY(-2px)}
+  .door.today{outline:2px dashed var(--gold2);outline-offset:2px}
+  .door.sel{outline:3px solid #fff;outline-offset:2px}
+  .door.done{background:#0a1d15;border-color:var(--gold);color:var(--gold);box-shadow:none}
+  .door.done::after{content:"🎁";position:absolute;right:2px;bottom:1px;font-size:.7rem}
+  .door .cnt{position:absolute;top:1px;right:3px;font-size:.62rem;font-weight:700}
+  .drum{
+    width:min(720px,100%);min-height:220px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#071711,#10301f);border:2px solid var(--line);border-radius:24px;
+    padding:24px;box-shadow:inset 0 0 60px rgba(0,0,0,.55),0 20px 50px rgba(0,0,0,.35);
+    position:relative;overflow:hidden;
+  }
+  .drum::before{ /* snowy top edge */
+    content:"";position:absolute;left:-10px;right:-10px;top:-14px;height:30px;
+    background:radial-gradient(circle at 20px 14px,#fff 16px,transparent 17px) 0 0/58px 30px repeat-x;opacity:.9;
+  }
+  #display{
+    font-size:clamp(2rem,5.5vw,4.2rem);font-weight:800;text-align:center;line-height:1.1;
+    overflow-wrap:anywhere;color:var(--text);position:relative;
+  }
+  #display.idle{color:var(--muted);font-weight:600;font-family:Georgia,serif;font-style:italic}
+  #display.win{color:var(--gold);text-shadow:0 0 30px rgba(242,193,78,.5);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+  .drum.won{border-color:var(--gold)}
+  @keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+  #winPrize{min-height:1.4em;color:var(--gold2);font-size:1.1rem;text-align:center}
+  #drawBtn{
+    font-size:1.5rem;font-weight:800;padding:16px 56px;border-radius:99px;border:2px solid var(--gold);
+    background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;
+    box-shadow:0 10px 30px rgba(214,48,58,.4);transition:transform .1s;
+  }
+  #drawBtn:hover:not(:disabled){transform:translateY(-2px)}
+  #drawBtn:active:not(:disabled){transform:translateY(1px)}
+  .opts{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.92rem;text-align:center}
+  .opts label{display:flex;gap:8px;align-items:center;cursor:pointer}
+  .opts input{accent-color:var(--red);width:17px;height:17px}
+
+  ol.winners{list-style:none;margin:0;padding:0;max-height:52vh;overflow:auto}
+  ol.winners li{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line)}
+  ol.winners .num{color:var(--gold);font-weight:800;min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums}
+  ol.winners .num small{display:block;font-size:.62rem;font-weight:600;color:var(--muted);letter-spacing:.04em}
+  ol.winners .body{flex:1;min-width:0}
+  ol.winners .wn{font-weight:650;overflow-wrap:anywhere}
+  ol.winners .meta{color:var(--muted);font-size:.82rem;margin-top:2px;overflow-wrap:anywhere}
+  ol.winners li.fresh{background:rgba(242,193,78,.1);border-radius:8px}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .note{color:var(--muted);font-size:.78rem;margin-top:12px;line-height:1.4}
+  #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+
+  @media (max-width:1080px){
+    main{grid-template-columns:1fr 1fr}
+    .stage{grid-column:1/-1;order:-1}
+  }
+  @media (max-width:680px){
+    main{grid-template-columns:1fr;padding:12px}
+    .doors{grid-template-columns:repeat(6,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){ .lights i{animation:none} }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+<div class="lights" aria-hidden="true"><i class="l1"></i><i class="l2"></i></div>
+<header>
+  <h1>🎄 Calendario dell'<span class="g">Avvento</span> 🎁</h1>
+  <p>Ogni giorno una casella, ogni giorno un fortunato. Scegli il giorno e premi “Estrai!”</p>
+</header>
+<div id="warn">Attenzione: questo browser non permette di salvare i dati (forse sei in navigazione privata). Usa “Backup” per non perdere i vincitori.</div>
+
+<main>
+  <section class="panel" aria-labelledby="h-part">
+    <h2 id="h-part">Partecipanti <span class="badge" id="nameCount">0</span></h2>
+    <ul class="names" id="names"></ul>
+  </section>
+
+  <section class="stage" aria-label="Estrazione">
+    <div class="cal">
+      <p class="cal-title">Le caselle con 🎁 sono già state estratte · clicca una casella per sceglierla</p>
+      <div class="doors" id="doors"></div>
+    </div>
+    <div class="drum" id="drum"><div id="display" class="idle" aria-live="polite">Chi sarà il fortunato?</div></div>
+    <div id="winPrize"></div>
+    <button id="drawBtn" type="button">🎅 Estrai!</button>
+  </section>
+
+  <div class="side">
+  <section class="panel" aria-labelledby="h-rank">
+    <h2 id="h-rank">🏆 Classifica</h2>
+    <ol class="rank" id="rank"></ol>
+  </section>
+
+  <section class="panel" aria-labelledby="h-win">
+    <h2 id="h-win">Vincitori <span class="badge" id="winCount">0</span></h2>
+    <ol class="winners" id="winners"></ol>
+    <div class="tools">
+      <button class="btn small" id="exportCsv" type="button">Esporta CSV</button>
+      <button class="btn small" id="backup" type="button">Backup</button>
+      <button class="btn small" id="restore" type="button">Ripristina</button>
+      <button class="btn small ghost danger" id="clearWinners" type="button">Azzera storico</button>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+    </div>
+    <p class="note">I dati sono salvati in questo browser, non sul sito. Se cancelli i dati di navigazione o cambi PC/browser, li perdi: fai un “Backup” ogni tanto e usa “Ripristina” per ricaricarlo.</p>
+  </section>
+  </div>
+</main>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+(function(){
+  "use strict";
+  const KEY = "estrazione.v1";
+  const DAYS = 24;
+  const $ = s => document.querySelector(s);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const key = s => s.trim().toLocaleLowerCase("it");
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const validDay = d => Number.isInteger(d) && d >= 1 && d <= DAYS;
+
+  // Fair random integer in [0, n) using the browser's crypto RNG.
+  function randInt(n){
+    const limit = Math.floor(0x100000000 / n) * n;
+    const a = new Uint32Array(1);
+    do { crypto.getRandomValues(a); } while (a[0] >= limit);
+    return a[0] % n;
+  }
+
+  const DEFAULT_NAMES = ["Andrea", "Claudio", "Elena", "Ivan", "Vanessa"];
+  let state = { names: DEFAULT_NAMES.slice(), winners: [], seeded: 1 };
+  let storageOk = true;
+  let drawing = false;
+  let freshId = null;
+  let selDay = null;
+
+  function cleanName(s, max){ return String(s).replace(/\s+/g, " ").trim().slice(0, max); }
+  function dedupe(list){
+    const seen = new Set(), out = [];
+    for (const n of list){ const k = key(n); if (k && !seen.has(k)){ seen.add(k); out.push(n); } }
+    return out;
+  }
+  function normalize(d){
+    d = d && typeof d === "object" ? d : {};
+    const names = Array.isArray(d.names) ? d.names.filter(n => typeof n === "string").map(n => cleanName(n, 60)).filter(Boolean) : [];
+    const winners = Array.isArray(d.winners) ? d.winners
+      .filter(w => w && typeof w.name === "string" && Number.isFinite(w.ts))
+      .map(w => ({ id: typeof w.id === "string" ? w.id : uid(), name: cleanName(w.name, 60),
+                   prize: typeof w.prize === "string" ? cleanName(w.prize, 80) : "",
+                   day: validDay(w.day) ? w.day : null, ts: w.ts }))
+      .sort((a, b) => a.ts - b.ts) : [];
+    // participants are fixed in the page: saved data or backups never change them
+    return { names: DEFAULT_NAMES.slice(), winners, seeded: 1 };
+  }
+  function load(){
+    try { const raw = localStorage.getItem(KEY); if (raw) state = normalize(JSON.parse(raw)); }
+    catch (e) { storageOk = false; }
+  }
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; }
+    catch (e) { storageOk = false; }
+    $("#warn").style.display = storageOk ? "none" : "block";
+  }
+
+  // Everyone stays in every draw: past winners can win again.
+  function eligible(){ return state.names.slice(); }
+  function winCounts(){
+    const m = new Map();
+    for (const w of state.winners){ const k = key(w.name); m.set(k, (m.get(k) || 0) + 1); }
+    return m;
+  }
+  function winnersByDay(){
+    const m = new Map();
+    for (const w of state.winners) if (w.day){ if (!m.has(w.day)) m.set(w.day, []); m.get(w.day).push(w); }
+    return m;
+  }
+  function todayDay(){
+    const d = new Date();
+    return d.getMonth() === 11 && d.getDate() <= DAYS ? d.getDate() : null;
+  }
+  function defaultDay(){
+    const t = todayDay(); if (t) return t;
+    const byDay = winnersByDay();
+    for (let i = 1; i <= DAYS; i++) if (!byDay.has(i)) return i;
+    return null;
+  }
+  function fmtDate(ts){
+    const d = new Date(ts);
+    return d.toLocaleDateString("it-IT", { day: "2-digit", month: "short" }) + " · " +
+           d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function render(){
+    // participants
+    const ul = $("#names"); ul.replaceChildren();
+    const counts = winCounts();
+    if (!state.names.length) ul.append(el("li", "empty", "Nessun partecipante. Aggiungi qualche nome!"));
+    state.names.forEach(n => {
+      const c = counts.get(key(n)) || 0;
+      const li = el("li");
+      li.append(el("span", "n", n));
+      if (c){ const t = el("span", "tag", "🎁 " + c); t.title = "Ha vinto " + c + (c === 1 ? " volta" : " volte"); li.append(t); }
+      ul.append(li);
+    });
+    $("#nameCount").textContent = state.names.length;
+
+    // classifica: most wins first, ties share the position and are alphabetical
+    const rank = $("#rank"); rank.replaceChildren();
+    const sorted = state.names.slice().sort((a, b) =>
+      (counts.get(key(b)) || 0) - (counts.get(key(a)) || 0) || a.localeCompare(b, "it", { sensitivity: "base" }));
+    if (!sorted.length) rank.append(el("li", "empty", "Nessun partecipante."));
+    let pos = 0, prev = -1;
+    sorted.forEach((n, i) => {
+      const c = counts.get(key(n)) || 0;
+      if (c !== prev){ pos = i + 1; prev = c; }
+      const li = el("li", c === 0 ? "zero" : (pos === 1 ? "first" : ""));
+      const medal = c > 0 ? ({ 1: "🥇", 2: "🥈", 3: "🥉" })[pos] : null;
+      li.append(el("span", "pos", medal || String(pos)));
+      li.append(el("span", "rn", n));
+      const w = el("span", "w", "🎁 " + c); w.title = c + (c === 1 ? " vittoria" : " vittorie");
+      li.append(w);
+      rank.append(li);
+    });
+
+    // advent doors + day select
+    const byDay = winnersByDay(), today = todayDay();
+    const doors = $("#doors"); doors.replaceChildren();
+    for (let d = 1; d <= DAYS; d++){
+      const ws = byDay.get(d) || [];
+      const b = el("button", "door" + (ws.length ? " done" : "") + (d === today ? " today" : "") + (d === selDay ? " sel" : ""), String(d));
+      b.type = "button"; b.disabled = drawing;
+      b.title = ws.length ? "Casella " + d + ": " + ws.map(w => w.name + (w.prize ? " (" + w.prize + ")" : "")).join(", ") : "Casella " + d;
+      b.setAttribute("aria-label", b.title);
+      if (ws.length > 1) b.append(el("span", "cnt", "×" + ws.length));
+      b.addEventListener("click", () => { selDay = d; render(); });
+      doors.append(b);
+    }
+
+    // pool
+    const pool = eligible();
+    $("#drawBtn").disabled = drawing || !pool.length;
+
+    // winners (newest first)
+    const ol = $("#winners"); ol.replaceChildren();
+    if (!state.winners.length) ol.append(el("li", "empty", "Ancora nessun vincitore."));
+    for (let i = state.winners.length - 1; i >= 0; i--){
+      const w = state.winners[i];
+      const li = el("li", w.id === freshId ? "fresh" : "");
+      const num = el("span", "num");
+      if (w.day){ num.append(el("small", null, "CASELLA"), document.createTextNode(String(w.day))); }
+      else num.textContent = "🎁";
+      li.append(num);
+      const body = el("div", "body");
+      body.append(el("div", "wn", w.name));
+      body.append(el("div", "meta", (w.prize ? w.prize + " · " : "") + fmtDate(w.ts)));
+      li.append(body);
+      const x = el("button", "x", "×"); x.type = "button"; x.title = "Elimina questa estrazione"; x.setAttribute("aria-label", "Elimina estrazione di " + w.name);
+      x.disabled = drawing;
+      x.addEventListener("click", () => {
+        if (!confirm("Eliminare l'estrazione di \"" + w.name + "\" dallo storico?")) return;
+        state.winners = state.winners.filter(v => v.id !== w.id); save(); render();
+      });
+      li.append(x); ol.append(li);
+    }
+    $("#winCount").textContent = state.winners.length;
+    for (const id of ["#clearWinners", "#restore"]) $(id).disabled = drawing;
+  }
+
+  async function draw(){
+    if (drawing) return;
+    const pool = eligible();
+    if (!pool.length) return;
+    const byDay = winnersByDay();
+    if (selDay && byDay.has(selDay) &&
+        !confirm("La casella " + selDay + " è già stata estratta (" + byDay.get(selDay).map(w => w.name).join(", ") + "). Estrarre un altro vincitore per la stessa casella?")) return;
+    drawing = true; freshId = null; render();
+    const display = $("#display"), drum = $("#drum");
+    display.className = ""; drum.classList.remove("won"); $("#winPrize").textContent = "";
+    const winner = pool[randInt(pool.length)];
+
+    if (!reduceMotion() && pool.length > 1){
+      let delay = 35, last = "";
+      while (delay < 380){
+        let n; do { n = pool[randInt(pool.length)]; } while (n === last);
+        last = n; display.textContent = n;
+        await sleep(delay); delay *= 1.09;
+      }
+    } else {
+      display.textContent = "…"; await sleep(600);
+    }
+
+    const prize = "";
+    const entry = { id: uid(), name: winner, prize, day: selDay, ts: Date.now() };
+    state.winners.push(entry); freshId = entry.id;
+    display.textContent = winner;
+    void display.offsetWidth; // restart animation
+    display.className = "win"; drum.classList.add("won");
+    $("#winPrize").textContent = "🎉 " + (selDay ? "Casella " + selDay : "Vince") + (prize ? (selDay ? " · " : ": ") + prize : (selDay ? "" : "!"));
+    save();
+    drawing = false; render();
+    if (!reduceMotion()) confetti();
+  }
+
+  function confetti(){
+    const c = $("#confetti"), ctx = c.getContext("2d"), dpr = window.devicePixelRatio || 1;
+    const W = innerWidth, H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const r = $("#drum").getBoundingClientRect();
+    const ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+    const colors = ["#d6303a", "#ff5a5f", "#3fae6a", "#f2c14e", "#ffe08a", "#ffffff"];
+    const ps = Array.from({ length: 180 }, () => ({
+      x: ox, y: oy, vx: (Math.random() - .5) * 16, vy: -Math.random() * 15 - 4,
+      s: 5 + Math.random() * 6, a: Math.random() * 6.28, va: (Math.random() - .5) * .35,
+      c: colors[Math.random() * colors.length | 0], star: Math.random() < .25
+    }));
+    const t0 = performance.now(), life = 3200;
+    (function frame(t){
+      const age = t - t0;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = Math.max(0, 1 - age / life);
+      for (const p of ps){
+        p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
+        if (p.star){
+          ctx.beginPath();
+          for (let k = 0; k < 10; k++){ const rr = k % 2 ? p.s * .45 : p.s; const an = k * Math.PI / 5; ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); }
+          ctx.closePath(); ctx.fill();
+        } else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+        ctx.restore();
+      }
+      if (age < life) requestAnimationFrame(frame); else ctx.clearRect(0, 0, W, H);
+    })(t0);
+  }
+
+  // gentle background snowfall
+  function snow(){
+    if (reduceMotion()) return;
+    const c = $("#snow"), ctx = c.getContext("2d");
+    let W, H, flakes;
+    function size(){
+      const dpr = window.devicePixelRatio || 1;
+      W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(140, Math.round(W * H / 14000));
+      flakes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2.6, v: .3 + Math.random() * .9, p: Math.random() * 6.28 }));
+    }
+    size(); addEventListener("resize", size);
+    (function frame(){
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(255,255,255,.75)";
+      for (const f of flakes){
+        f.y += f.v; f.p += .01; f.x += Math.sin(f.p) * .35;
+        if (f.y > H + 4){ f.y = -4; f.x = Math.random() * W; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    })();
+  }
+
+  function download(filename, text, type){
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const a = el("a"); a.href = url; a.download = filename;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const today = () => new Date().toISOString().slice(0, 10);
+
+  // --- events ---
+  $("#drawBtn").addEventListener("click", draw);
+
+  $("#exportCsv").addEventListener("click", () => {
+    if (!state.winners.length) return alert("Nessun vincitore da esportare.");
+    const esc = v => { let s = String(v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const rows = [["Casella", "Data", "Ora", "Nome", "Premio"]].concat(state.winners.map(w => {
+      const d = new Date(w.ts);
+      return [w.day || "", d.toLocaleDateString("it-IT"), d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }), w.name, w.prize];
+    }));
+    download("vincitori-avvento-" + today() + ".csv", "﻿" + rows.map(r => r.map(esc).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+  });
+  $("#backup").addEventListener("click", () => {
+    download("avvento-backup-" + today() + ".json", JSON.stringify(state, null, 2), "application/json");
+  });
+  $("#restore").addEventListener("click", () => $("#restoreFile").click());
+  $("#restoreFile").addEventListener("change", async e => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    try {
+      const data = normalize(JSON.parse(await f.text()));
+      if (!confirm("Sostituire i dati attuali con il backup?\n" + data.names.length + " partecipanti, " + data.winners.length + " vincitori.")) return;
+      state = data; freshId = null; selDay = defaultDay(); save(); render();
+    } catch (err) { alert("File di backup non valido."); }
+  });
+  $("#clearWinners").addEventListener("click", () => {
+    if (!state.winners.length) return;
+    if (!confirm("Cancellare TUTTO lo storico dei vincitori? Consiglio: fai prima un Backup.")) return;
+    state.winners = []; freshId = null; save(); render();
+  });
+  // keep several open tabs in sync
+  window.addEventListener("storage", e => { if (e.key === KEY && !drawing){ load(); render(); } });
+
+  load();
+  if (!storageOk) $("#warn").style.display = "block";
+  selDay = defaultDay();
+  render();
+  snow();
+})();
+</script>
+</body>
+</html>
