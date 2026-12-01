@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calendario dell'Avvento – Estrazione</title>
+<title>Calendario dell'Avvento Labor – Estrazione</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -35,17 +35,19 @@
   .lights .l2{background-image:radial-gradient(circle at 36px 14px,#6be08f 5px,transparent 6px),radial-gradient(circle at 84px 14px,#8ec5ff 5px,transparent 6px);animation:tw 1.6s .8s infinite alternate}
   @keyframes tw{from{opacity:1;filter:drop-shadow(0 0 6px currentColor)}to{opacity:.35}}
 
-  header{text-align:center;padding:14px 16px 4px}
+  header{text-align:center;padding:14px 16px 0}
   header h1{margin:0;font-size:clamp(1.8rem,4.4vw,2.9rem);letter-spacing:.01em;font-family:Georgia,"Times New Roman",serif;font-weight:700}
   header h1 .g{color:var(--gold)}
+  header h1 .r{color:#ff4a50;text-shadow:0 2px 0 #7a0f16,0 0 22px rgba(255,74,80,.35)}
   header p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+  header p.edition{margin:2px 0 8px;color:var(--gold2);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(1.05rem,2.2vw,1.4rem);letter-spacing:.02em}
   #warn{display:none;max-width:900px;margin:12px auto 0;padding:10px 14px;border-radius:10px;
     background:#4a1a1f;border:1px solid var(--red2);font-size:.9rem;text-align:center}
   main{
-    display:grid;grid-template-columns:290px minmax(0,1fr) 340px;gap:20px;
-    max-width:1320px;margin:0 auto;padding:18px 20px 30px;align-items:start;
+    display:grid;grid-template-columns:320px minmax(0,1fr) 320px;gap:20px;
+    max-width:1320px;margin:0 auto;padding:4px 20px 30px;align-items:start;
   }
-  .panel{background:rgba(18,52,38,.92);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
+  .panel{background:rgba(18,52,38,.8);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
   .panel::before{ /* ribbon */
     content:"";position:absolute;top:-1px;left:22px;width:34px;height:10px;border-radius:0 0 6px 6px;background:var(--red);
   }
@@ -70,6 +72,9 @@
   ul.names li{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--line)}
   ul.names li .n{flex:1;overflow-wrap:anywhere}
   .side{display:flex;flex-direction:column;gap:20px;min-width:0}
+  .av{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gold);background:var(--panel2);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  ol.rank li.first .av{width:38px;height:38px;border-width:3px}
+  .fl img{display:block;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 8px rgba(242,193,78,.4),0 2px 6px rgba(0,0,0,.4)}
   ol.rank{list-style:none;margin:0;padding:0}
   ol.rank li{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line)}
   ol.rank li:last-child{border-bottom:none}
@@ -97,7 +102,6 @@
   }
   .door:nth-child(3n+2){background:linear-gradient(160deg,#25845a,#145637);border-color:#0d3a25}
   .door:nth-child(4n+3){background:linear-gradient(160deg,#d6a63a,#9c7420);border-color:#6b4f12;color:#2a1a00}
-  .door:hover:not(:disabled){transform:translateY(-2px)}
   .door.today{outline:2px dashed var(--gold2);outline-offset:2px}
   .door.sel{outline:3px solid #fff;outline-offset:2px}
   .door.done{background:#0a1d15;border-color:var(--gold);color:var(--gold);box-shadow:none}
@@ -145,6 +149,46 @@
   .note{color:var(--muted);font-size:.78rem;margin-top:12px;line-height:1.4}
   #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
 
+  /* floating decorations + flying sleigh (behind content, never clickable) */
+  #floaters{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .fl{position:absolute;bottom:-70px;line-height:1;animation:rise linear forwards;will-change:transform}
+  .fl i{display:inline-block;font-style:normal;animation:sway ease-in-out infinite alternate}
+  @keyframes rise{to{transform:translate(var(--dx),calc(-100vh - 140px)) rotate(var(--rot))}}
+  @keyframes sway{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+  #sleigh{position:fixed;top:2px;left:0;width:300px;z-index:2;pointer-events:none;opacity:0;filter:drop-shadow(0 0 10px rgba(255,224,138,.45))}
+  #sleigh.fly{animation:fly 13s linear forwards}
+  #sleigh svg{display:block;width:100%;height:auto;animation:bob 1.1s ease-in-out infinite alternate}
+  @keyframes fly{0%{opacity:1;transform:translateX(-320px) translateY(26px)}50%{transform:translateX(calc(50vw - 150px)) translateY(0)}100%{opacity:1;transform:translateX(calc(100vw + 40px)) translateY(22px)}}
+  @keyframes bob{from{transform:translateY(-3px) rotate(-1.5deg)}to{transform:translateY(3px) rotate(1.5deg)}}
+  #sleigh .legA{animation:gallop .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top center}
+  #sleigh .legB{animation:gallop .32s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:top center}
+  @keyframes gallop{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+  #sleigh .spark{animation:twinkle 1s ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.2}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){ #floaters,#sleigh{display:none} }
+
+  /* winner picture reveal */
+  #reveal{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:radial-gradient(circle at 50% 45%,rgba(242,193,78,.25),rgba(4,14,9,.88) 60%);cursor:pointer;animation:fadeIn .3s ease}
+  #reveal[hidden]{display:none}
+  .polaroid{margin:0;background:#fffaf0;padding:14px 14px 0;border-radius:6px;transform:rotate(-3deg);
+    box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(242,193,78,.35);animation:popIn .75s cubic-bezier(.2,1.5,.35,1) both}
+  .polaroid img{display:block;max-width:min(78vw,560px);max-height:62vh;width:auto;height:auto;border-radius:3px}
+  .polaroid figcaption{display:flex;flex-direction:column;align-items:center;padding:12px 6px 16px;color:#2a1a00;font-family:Georgia,serif}
+  #revealName{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:var(--red);line-height:1.05}
+  #revealDay{font-size:1rem;color:#6b5a3a;margin-top:4px;font-style:italic}
+  .tap{margin:0;color:var(--muted);font-size:.85rem;animation:fadeIn 1s 1.2s both}
+  @keyframes popIn{0%{opacity:0;transform:scale(.15) rotate(-28deg)}60%{opacity:1;transform:scale(1.07) rotate(2deg)}80%{transform:scale(.97) rotate(-4deg)}100%{transform:scale(1) rotate(-3deg)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){ .polaroid,#reveal,.tap{animation:none} }
+
+  /* preview bar (?demo) */
+  #demoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:8;background:#3a0f14;border:1px solid var(--red2);
+    border-radius:14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  #demoBar[hidden]{display:none}
+  #demoBar span{color:var(--muted);font-size:.9rem}
+  #demoBtns{display:flex;flex-wrap:wrap;gap:6px}
+
   @media (max-width:1080px){
     main{grid-template-columns:1fr 1fr}
     .stage{grid-column:1/-1;order:-1}
@@ -158,13 +202,62 @@
 </head>
 <body>
 <canvas id="snow"></canvas>
+<div id="sleigh" aria-hidden="true"><svg viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg">
+      <circle class="spark" cx="6" cy="58" r="2" fill="#ffe08a"/><circle class="spark" cx="16" cy="50" r="1.5" fill="#fff" style="animation-delay:.3s"/>
+      <circle class="spark" cx="24" cy="62" r="1.8" fill="#ffe08a" style="animation-delay:.6s"/><circle class="spark" cx="2" cy="46" r="1.2" fill="#fff" style="animation-delay:.9s"/>
+      <path d="M92 52 L196 44 M92 52 L256 44" stroke="#f2c14e" stroke-width="1.4" fill="none"/>
+      
+      <g>
+        <line class="legA" x1="178" y1="50" x2="176" y2="64" stroke="#5a3a1c" stroke-width="3" stroke-linecap="round"/>
+        <line class="legB" x1="184" y1="50" x2="184" y2="64" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+        <line class="legB" x1="198" y1="50" x2="200" y2="64" stroke="#5a3a1c" stroke-width="3" stroke-linecap="round"/>
+        <line class="legA" x1="204" y1="50" x2="205" y2="64" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="190" cy="45" rx="20" ry="9" fill="#8b5a2b"/>
+        <ellipse cx="188" cy="48" rx="13" ry="4" fill="#c49a6c" opacity=".5"/>
+        <path d="M204 41 L212 30" stroke="#8b5a2b" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="216" cy="28" rx="8" ry="5.5" fill="#8b5a2b"/>
+        <circle cx="223" cy="29" r="2.4" fill="#2a1a0a"/>
+        <circle cx="215" cy="26" r="1.2" fill="#111"/>
+        <path d="M212 23 L208 12 M209 15 L203 12 M208 12 L210 6 M216 23 L219 12 M218 15 L224 12 M219 12 L217 6" stroke="#e8d3a8" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <circle cx="206" cy="38" r="2.6" fill="#f2c14e"/>
+      </g>
+      <g>
+        <line class="legA" x1="238" y1="50" x2="236" y2="64" stroke="#5a3a1c" stroke-width="3" stroke-linecap="round"/>
+        <line class="legB" x1="244" y1="50" x2="244" y2="64" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+        <line class="legB" x1="258" y1="50" x2="260" y2="64" stroke="#5a3a1c" stroke-width="3" stroke-linecap="round"/>
+        <line class="legA" x1="264" y1="50" x2="265" y2="64" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="250" cy="45" rx="20" ry="9" fill="#8b5a2b"/>
+        <ellipse cx="248" cy="48" rx="13" ry="4" fill="#c49a6c" opacity=".5"/>
+        <path d="M264 41 L272 30" stroke="#8b5a2b" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="276" cy="28" rx="8" ry="5.5" fill="#8b5a2b"/>
+        <circle cx="283" cy="29" r="2.4" fill="#2a1a0a"/>
+        <circle cx="275" cy="26" r="1.2" fill="#111"/>
+        <path d="M272 23 L268 12 M269 15 L263 12 M268 12 L270 6 M276 23 L279 12 M278 15 L284 12 M279 12 L277 6" stroke="#e8d3a8" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <circle cx="266" cy="38" r="2.6" fill="#f2c14e"/>
+      </g>
+      <path d="M44 22 Q36 6 52 8 Q66 8 60 24 Z" fill="#3fae6a"/>
+      <path d="M48 10 L56 8" stroke="#f2c14e" stroke-width="2"/>
+      <circle cx="74" cy="34" r="12" fill="#d6303a"/>
+      <circle cx="78" cy="21" r="7" fill="#f5c9a8"/>
+      <path d="M72 23 Q78 36 85 23 Q80 27 78 27 Q75 27 72 23 Z" fill="#fff"/>
+      <path d="M71 18 Q78 2 88 12 L85 17 Z" fill="#d6303a"/>
+      <rect x="70" y="16" width="16" height="4" rx="2" fill="#fff"/>
+      <circle cx="89" cy="12" r="2.6" fill="#fff"/>
+      <circle cx="80" cy="20" r="1" fill="#2a1a0a"/>
+      <path d="M38 34 L100 34 Q104 34 102 40 L96 52 Q94 56 88 56 L46 56 Q38 56 36 48 Z" fill="#b81f2a"/>
+      <path d="M40 38 L98 38" stroke="#f2c14e" stroke-width="2"/>
+      <path d="M30 62 L96 62 Q106 62 108 54" stroke="#f2c14e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M50 56 L48 62 M84 56 L86 62" stroke="#f2c14e" stroke-width="2.5"/>
+    </svg></div>
+<div id="floaters" aria-hidden="true"></div>
 <div class="wrap">
 <div class="lights" aria-hidden="true"><i class="l1"></i><i class="l2"></i></div>
 <header>
-  <h1>🎄 Calendario dell'<span class="g">Avvento</span> 🎁</h1>
-  <p>Ogni giorno una casella, ogni giorno un fortunato. Scegli il giorno e premi “Estrai!”</p>
+  <h1>🎄 Calendario dell'<span class="g">Avvento</span> <span class="r">Labor</span> 🎁</h1>
+  <p class="edition">Edizione 2026</p>
+  <p>Ogni giorno una casella, ogni giorno un fortunato.</p>
 </header>
-<div id="warn">Attenzione: questo browser non permette di salvare i dati (forse sei in navigazione privata). Usa “Backup” per non perdere i vincitori.</div>
+<div id="warn"><span id="warnText"></span> <button class="btn small" id="retryBtn" type="button">Riprova a salvare</button></div>
 
 <main>
   <section class="panel" aria-labelledby="h-part">
@@ -174,7 +267,7 @@
 
   <section class="stage" aria-label="Estrazione">
     <div class="cal">
-      <p class="cal-title">Le caselle con 🎁 sono già state estratte · clicca una casella per sceglierla</p>
+      <p class="cal-title">Le caselle con 🎁 sono già state estratte</p>
       <div class="doors" id="doors"></div>
     </div>
     <div class="drum" id="drum"><div id="display" class="idle" aria-live="polite">Chi sarà il fortunato?</div></div>
@@ -193,15 +286,22 @@
     <ol class="winners" id="winners"></ol>
     <div class="tools">
       <button class="btn small" id="exportCsv" type="button">Esporta CSV</button>
-      <button class="btn small" id="backup" type="button">Backup</button>
-      <button class="btn small" id="restore" type="button">Ripristina</button>
-      <button class="btn small ghost danger" id="clearWinners" type="button">Azzera storico</button>
-      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
     </div>
-    <p class="note">I dati sono salvati in questo browser, non sul sito. Se cancelli i dati di navigazione o cambi PC/browser, li perdi: fai un “Backup” ogni tanto e usa “Ripristina” per ricaricarlo.</p>
+    <p class="note" id="syncNote">⏳ Carico i vincitori…</p>
   </section>
   </div>
 </main>
+</div>
+<div id="reveal" hidden>
+  <figure class="polaroid" id="polaroid">
+    <img id="revealImg" alt="">
+    <figcaption><span id="revealName"></span><small id="revealDay"></small></figcaption>
+  </figure>
+  <p class="tap">clicca per chiudere</p>
+</div>
+<div id="demoBar" hidden>
+  <strong>Anteprima</strong> <span>(non salva niente):</span>
+  <span id="demoBtns"></span>
 </div>
 <canvas id="confetti"></canvas>
 
@@ -227,11 +327,14 @@
   }
 
   const DEFAULT_NAMES = ["Andrea", "Claudio", "Elena", "Ivan", "Vanessa"];
+  // Winners are stored online in this GitHub repo file, so every device sees the same list.
+  const REPO = "ivanbeffa/avvento.labor", BRANCH = "main", FILE = "winners.json";
+  const API = "https://api.github.com/repos/" + REPO + "/contents/" + FILE;
+  const TOKEN_KEY = "avvento.token", PENDING_KEY = "avvento.pending";
   let state = { names: DEFAULT_NAMES.slice(), winners: [], seeded: 1 };
-  let storageOk = true;
-  let drawing = false;
+  let token = null, remoteSha = null;
+  let drawing = false, saving = false;
   let freshId = null;
-  let selDay = null;
 
   function cleanName(s, max){ return String(s).replace(/\s+/g, " ").trim().slice(0, max); }
   function dedupe(list){
@@ -251,14 +354,132 @@
     // participants are fixed in the page: saved data or backups never change them
     return { names: DEFAULT_NAMES.slice(), winners, seeded: 1 };
   }
+  // local copy = only a cache for instant display; GitHub is the real record
   function load(){
-    try { const raw = localStorage.getItem(KEY); if (raw) state = normalize(JSON.parse(raw)); }
-    catch (e) { storageOk = false; }
+    try { const raw = localStorage.getItem(KEY); if (raw) state = normalize(JSON.parse(raw)); } catch (e) {}
   }
   function save(){
-    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; }
-    catch (e) { storageOk = false; }
-    $("#warn").style.display = storageOk ? "none" : "block";
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // ---------- GitHub storage ----------
+  const b64enc = s => { let bin = ""; for (const x of new TextEncoder().encode(s)) bin += String.fromCharCode(x); return btoa(bin); };
+  const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+  const fail = (code, msg) => Object.assign(new Error(msg || code), { code });
+
+  function initToken(){
+    const m = location.hash.match(/key=([^&]+)/);
+    if (m){ token = decodeURIComponent(m[1]).trim(); try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {} return; }
+    try { token = localStorage.getItem(TOKEN_KEY); } catch (e) {}
+  }
+  function setToken(v){
+    token = v ? v.trim() : null;
+    try { token ? localStorage.setItem(TOKEN_KEY, token) : localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    render();
+  }
+  function forgetKey(){ token = null; try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+  function askKey(){
+    const v = prompt("Per estrarre serve la chiave GitHub (solo la prima volta su questo browser).\nIncollala qui:");
+    if (!v || !v.trim()) return false;
+    setToken(v); return true;
+  }
+  function headers(auth){
+    const h = { Accept: "application/vnd.github+json" };
+    if (auth && token) h.Authorization = "Bearer " + token;
+    return h;
+  }
+  async function gh(url, opts, auth){
+    let r;
+    try { r = await fetch(url, Object.assign({ cache: "no-store", headers: headers(auth) }, opts)); }
+    catch (e) { throw fail("network"); }
+    if (r.status === 401){ if (auth && token) forgetKey(); throw fail("badkey"); }
+    if (r.status === 403 && r.headers.get("x-ratelimit-remaining") === "0") throw fail("ratelimit");
+    return r;
+  }
+  async function fetchRemote(auth = true){
+    const r = await gh(API + "?ref=" + BRANCH, {}, auth);
+    if (r.status === 404){ remoteSha = null; return []; }
+    if (!r.ok) throw fail("http", "HTTP " + r.status);
+    const j = await r.json();
+    remoteSha = j.sha;
+    return normalize(JSON.parse(b64dec(j.content))).winners;
+  }
+  async function putRemote(winners, message){
+    const body = { message, branch: BRANCH, content: b64enc(JSON.stringify({ winners }, null, 2) + "\n") };
+    if (remoteSha) body.sha = remoteSha;
+    const r = await gh(API, { method: "PUT", body: JSON.stringify(body), headers: Object.assign(headers(true), { "Content-Type": "application/json" }) }, true);
+    if (r.status === 409 || r.status === 422) return "conflict";
+    if (r.status === 403 || r.status === 404){ forgetKey(); throw fail("badkey"); }
+    if (!r.ok) throw fail("http", "HTTP " + r.status);
+    remoteSha = (await r.json()).content.sha;
+    return "ok";
+  }
+  // read latest → apply change → write; retries if another device saved in between
+  async function commit(mutate, message){
+    if (!token) throw fail("nokey");
+    for (let i = 0; i < 4; i++){
+      const ws = await fetchRemote();
+      mutate(ws);
+      if (await putRemote(ws, message) === "ok"){
+        state.winners = normalize({ winners: ws }).winners; save(); setSync("ok"); return;
+      }
+    }
+    throw fail("conflict");
+  }
+  function errMsg(e){
+    return ({
+      nokey: "Serve la chiave per salvare.",
+      badkey: "Chiave non valida o scaduta: premi “Estrai!” e incolla quella nuova.",
+      ratelimit: "GitHub chiede di aspettare qualche minuto.",
+      network: "Non riesco a raggiungere GitHub (connessione o rete aziendale?).",
+      conflict: "Salvataggio in conflitto, riprova."
+    })[e && e.code] || ("Errore di GitHub (" + (e && e.message) + ").");
+  }
+
+  // ---------- sync status + unsaved draws ----------
+  let syncState = "loading", syncMsg = "", syncAt = 0;
+  function setSync(s, msg){ syncState = s; syncMsg = msg || ""; if (s === "ok") syncAt = Date.now(); renderSync(); }
+  function renderSync(){
+    const t = new Date(syncAt).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+    $("#syncNote").textContent =
+      syncState === "loading" ? "⏳ Carico i vincitori…" :
+      syncState === "saving"  ? "⏳ Salvataggio online…" :
+      syncState === "ok"      ? "☁️ Salvati online, uguali su ogni PC · aggiornati alle " + t + (token ? "" : " · 🔒 per estrarre serve la chiave") :
+                                "⚠️ " + syncMsg;
+    const p = getPending();
+    $("#warn").style.display = p.length ? "block" : "none";
+    $("#warnText").textContent = p.length ? "⚠️ " + (p.length === 1 ? "1 estrazione non ancora salvata online" : p.length + " estrazioni non ancora salvate online") + " (" + p.map(w => w.name).join(", ") + ")." : "";
+  }
+  function getPending(){ try { return JSON.parse(localStorage.getItem(PENDING_KEY) || "[]"); } catch (e) { return []; } }
+  function setPending(list){ try { list.length ? localStorage.setItem(PENDING_KEY, JSON.stringify(list)) : localStorage.removeItem(PENDING_KEY); } catch (e) {} }
+  async function savePending(){
+    const p = getPending();
+    if (!p.length || saving) return;
+    if (!token && !askKey()) return;
+    saving = true; setSync("saving"); render();
+    try {
+      await commit(ws => { for (const e of p) if (!ws.some(w => w.id === e.id)) ws.push(e); },
+                   "Estrazioni: " + p.map(e => (e.day ? "casella " + e.day + " " : "") + e.name).join(", "));
+      setPending([]);
+    } catch (e) { setSync("error", errMsg(e)); }
+    saving = false; render();
+  }
+
+  let lastRefresh = 0, refreshing = false;
+  async function refresh(force){
+    if (refreshing || drawing || saving) return;
+    if (!force && Date.now() - lastRefresh < 20000) return;
+    refreshing = true; lastRefresh = Date.now();
+    try { state.winners = await fetchRemote(); save(); setSync("ok"); }
+    catch (e) {
+      if (e.code === "badkey"){ try { state.winners = await fetchRemote(false); save(); } catch (_) {} }
+      setSync("error", errMsg(e) + (e.code === "badkey" ? "" : " Mostro l'ultima copia vista su questo browser."));
+    }
+    refreshing = false;
+    // keep unsaved local draws visible until they are saved
+    for (const e of getPending()) if (!state.winners.some(w => w.id === e.id)) state.winners.push(e);
+    render();
+    if (getPending().length && token) savePending();
   }
 
   // Everyone stays in every draw: past winners can win again.
@@ -273,14 +494,10 @@
     for (const w of state.winners) if (w.day){ if (!m.has(w.day)) m.set(w.day, []); m.get(w.day).push(w); }
     return m;
   }
-  function todayDay(){
-    const d = new Date();
-    return d.getMonth() === 11 && d.getDate() <= DAYS ? d.getDate() : null;
-  }
-  function defaultDay(){
-    const t = todayDay(); if (t) return t;
-    const byDay = winnersByDay();
-    for (let i = 1; i <= DAYS; i++) if (!byDay.has(i)) return i;
+  // draws go in order: the next door is the first one without a winner
+  function nextDay(list){
+    const used = new Set((list || state.winners).map(w => w.day));
+    for (let i = 1; i <= DAYS; i++) if (!used.has(i)) return i;
     return null;
   }
   function fmtDate(ts){
@@ -315,23 +532,21 @@
       const li = el("li", c === 0 ? "zero" : (pos === 1 ? "first" : ""));
       const medal = c > 0 ? ({ 1: "🥇", 2: "🥈", 3: "🥉" })[pos] : null;
       li.append(el("span", "pos", medal || String(pos)));
-      li.append(el("span", "rn", n));
+      li.append(avatar(n), el("span", "rn", n));
       const w = el("span", "w", "🎁 " + c); w.title = c + (c === 1 ? " vittoria" : " vittorie");
       li.append(w);
       rank.append(li);
     });
 
-    // advent doors + day select
-    const byDay = winnersByDay(), today = todayDay();
+    // advent doors (in order, not clickable)
+    const byDay = winnersByDay(), next = nextDay();
     const doors = $("#doors"); doors.replaceChildren();
     for (let d = 1; d <= DAYS; d++){
       const ws = byDay.get(d) || [];
-      const b = el("button", "door" + (ws.length ? " done" : "") + (d === today ? " today" : "") + (d === selDay ? " sel" : ""), String(d));
-      b.type = "button"; b.disabled = drawing;
+      const b = el("div", "door" + (ws.length ? " done" : "") + (d === next ? " sel" : ""), String(d));
       b.title = ws.length ? "Casella " + d + ": " + ws.map(w => w.name + (w.prize ? " (" + w.prize + ")" : "")).join(", ") : "Casella " + d;
       b.setAttribute("aria-label", b.title);
       if (ws.length > 1) b.append(el("span", "cnt", "×" + ws.length));
-      b.addEventListener("click", () => { selDay = d; render(); });
       doors.append(b);
     }
 
@@ -354,28 +569,70 @@
       body.append(el("div", "meta", (w.prize ? w.prize + " · " : "") + fmtDate(w.ts)));
       li.append(body);
       const x = el("button", "x", "×"); x.type = "button"; x.title = "Elimina questa estrazione"; x.setAttribute("aria-label", "Elimina estrazione di " + w.name);
-      x.disabled = drawing;
-      x.addEventListener("click", () => {
-        if (!confirm("Eliminare l'estrazione di \"" + w.name + "\" dallo storico?")) return;
-        state.winners = state.winners.filter(v => v.id !== w.id); save(); render();
-      });
+      x.disabled = drawing || saving;
+      x.addEventListener("click", () => removeWinner(w));
       li.append(x); ol.append(li);
     }
     $("#winCount").textContent = state.winners.length;
-    for (const id of ["#clearWinners", "#restore"]) $(id).disabled = drawing;
+    $("#retryBtn").disabled = drawing || saving;
+    $("#drawBtn").disabled = drawing || saving || !pool.length || (!DEMO && !next);
+    $("#drawBtn").textContent = next || DEMO ? "🎅 Estrai!" : "🎄 Tutte le caselle estratte!";
+    renderSync();
   }
 
-  async function draw(){
-    if (drawing) return;
+  async function removeWinner(w){
+    if (!confirm("Eliminare l'estrazione di \"" + w.name + "\"" + (w.day ? " (casella " + w.day + ")" : "") + " dallo storico?")) return;
+    const p = getPending();
+    if (p.some(e => e.id === w.id)){ // never saved online: just drop it here
+      setPending(p.filter(e => e.id !== w.id));
+      state.winners = state.winners.filter(v => v.id !== w.id); save(); render(); return;
+    }
+    if (!token && !askKey()) return;
+    saving = true; setSync("saving"); render();
+    try { await commit(ws => { const i = ws.findIndex(v => v.id === w.id); if (i >= 0) ws.splice(i, 1); }, "Elimina: " + w.name); }
+    catch (e) { setSync("error", errMsg(e)); alert(errMsg(e)); }
+    saving = false; render();
+  }
+
+  // each person's reaction picture, shown after the spin
+  const PICS = { Andrea: "img/andrea.jpg", Claudio: "img/claudio.jpg", Elena: "img/elena.jpg", Ivan: "img/ivan.jpg", Vanessa: "img/vanessa.jpg" };
+  const DEMO = /[?&]demo\b/.test(location.search);
+  for (const src of Object.values(PICS)) new Image().src = src; // preload so the reveal is instant
+
+  const THUMBS = { Andrea: "img/thumb-andrea.jpg", Claudio: "img/thumb-claudio.jpg", Elena: "img/thumb-elena.jpg", Ivan: "img/thumb-ivan.jpg", Vanessa: "img/thumb-vanessa.jpg" };
+  function avatar(name){
+    const src = THUMBS[name];
+    if (!src) return document.createTextNode("");
+    const i = el("img", "av"); i.src = src; i.alt = ""; i.loading = "lazy"; i.decoding = "async";
+    return i;
+  }
+
+  function showReveal(name, day){
+    const src = PICS[name];
+    if (!src) return;
+    $("#revealImg").src = src; $("#revealImg").alt = name;
+    $("#revealName").textContent = name;
+    $("#revealDay").textContent = day ? "vince la casella " + day + "!" : "vince!";
+    const r = $("#reveal"), p = $("#polaroid");
+    r.hidden = false;
+    p.style.animation = "none"; void p.offsetWidth; p.style.animation = ""; // replay pop-in
+    if (!reduceMotion()) setTimeout(confetti, 250);
+  }
+  function hideReveal(){ $("#reveal").hidden = true; }
+
+  async function draw(forced){
+    if (drawing || saving) return;
+    const demo = DEMO && typeof forced === "string";
     const pool = eligible();
     if (!pool.length) return;
-    const byDay = winnersByDay();
-    if (selDay && byDay.has(selDay) &&
-        !confirm("La casella " + selDay + " è già stata estratta (" + byDay.get(selDay).map(w => w.name).join(", ") + "). Estrarre un altro vincitore per la stessa casella?")) return;
+    const selDay = nextDay() || (demo ? DAYS : null);
+    if (!selDay) return; // all 24 doors already drawn
+    if (!demo && !token && !askKey()) return;
+    hideReveal();
     drawing = true; freshId = null; render();
     const display = $("#display"), drum = $("#drum");
     display.className = ""; drum.classList.remove("won"); $("#winPrize").textContent = "";
-    const winner = pool[randInt(pool.length)];
+    const winner = demo && forced !== "*" ? forced : pool[randInt(pool.length)];
 
     if (!reduceMotion() && pool.length > 1){
       let delay = 35, last = "";
@@ -390,14 +647,33 @@
 
     const prize = "";
     const entry = { id: uid(), name: winner, prize, day: selDay, ts: Date.now() };
-    state.winners.push(entry); freshId = entry.id;
     display.textContent = winner;
     void display.offsetWidth; // restart animation
     display.className = "win"; drum.classList.add("won");
     $("#winPrize").textContent = "🎉 " + (selDay ? "Casella " + selDay : "Vince") + (prize ? (selDay ? " · " : ": ") + prize : (selDay ? "" : "!"));
-    save();
-    drawing = false; render();
+    setTimeout(() => showReveal(winner, selDay), reduceMotion() ? 0 : 900);
+    if (demo){ // preview only: nothing is saved
+      drawing = false; render();
+      if (!reduceMotion()) confetti();
+      return;
+    }
+    state.winners.push(entry); freshId = entry.id;
+    // keep it locally until GitHub confirms, so a failed save is never lost
+    setPending(getPending().concat([entry])); save();
+    drawing = false; saving = true; setSync("saving"); render();
     if (!reduceMotion()) confetti();
+    try {
+      await commit(ws => {
+        if (ws.some(w => w.id === entry.id)) return;
+        if (ws.some(w => w.day === entry.day)) entry.day = nextDay(ws);
+        ws.push(entry);
+      },
+                   (entry.day ? "Casella " + entry.day + ": " : "Estrazione: ") + entry.name);
+      setPending(getPending().filter(e => e.id !== entry.id));
+    } catch (e) { setSync("error", "Vincitore NON salvato online: " + errMsg(e)); }
+    // make sure the fresh winner stays on screen even if GitHub failed
+    if (!state.winners.some(w => w.id === entry.id)) state.winners.push(entry);
+    saving = false; render();
   }
 
   function confetti(){
@@ -455,6 +731,54 @@
     })();
   }
 
+  // floating decorations drifting up + a sleigh flying by now and then
+  // a winner's face, picked more often the more times they've won (everyone, before any win)
+  function pickFace(){
+    const counts = winCounts();
+    const names = state.names.filter(n => THUMBS[n]);
+    const weights = names.map(n => counts.get(key(n)) || 0);
+    let total = weights.reduce((a, b) => a + b, 0);
+    if (!total){ weights.fill(1); total = names.length; }
+    let r = Math.random() * total;
+    for (let k = 0; k < names.length; k++){ r -= weights[k]; if (r < 0) return names[k]; }
+    return names[names.length - 1];
+  }
+  function decorations(){
+    if (reduceMotion()) return;
+    const box = $("#floaters"), icons = ["⭐", "🎁", "🔔", "❄️", "🍬", "🎄", "⛄", "🌟", "🍪", "🦌", "🎅"];
+    function spawn(){
+      if (document.hidden || box.childElementCount >= 22) return;
+      const face = Math.random() < .15 ? pickFace() : null;
+      const f = el("div", "fl"), i = el("i", null, face ? null : icons[Math.random() * icons.length | 0]);
+      const dur = 14 + Math.random() * 10;
+      f.style.left = (Math.random() * 94) + "vw";
+      if (face){
+        const img = el("img"), size = 20 + Math.random() * 10;
+        img.src = THUMBS[face]; img.alt = ""; img.width = img.height = Math.round(size);
+        i.append(img);
+        f.style.opacity = (.75 + Math.random() * .2).toFixed(2);
+      } else {
+        f.style.fontSize = (18 + Math.random() * 24) + "px";
+        f.style.opacity = (.35 + Math.random() * .4).toFixed(2);
+      }
+      f.style.setProperty("--dx", ((Math.random() - .5) * 160) + "px");
+      f.style.setProperty("--rot", ((Math.random() - .5) * 120) + "deg");
+      f.style.animationDuration = dur + "s";
+      i.style.animationDuration = (2.2 + Math.random() * 2) + "s";
+      f.append(i); box.append(f);
+      setTimeout(() => f.remove(), dur * 1000 + 200);
+    }
+    for (let k = 0; k < 8; k++) setTimeout(spawn, k * 500);
+    setInterval(spawn, 1400);
+    const s = $("#sleigh");
+    function fly(){
+      if (document.hidden) return;
+      s.classList.remove("fly"); void s.offsetWidth; s.classList.add("fly");
+    }
+    setTimeout(fly, 2500);
+    setInterval(fly, 25000);
+  }
+
   function download(filename, text, type){
     const url = URL.createObjectURL(new Blob([text], { type }));
     const a = el("a"); a.href = url; a.download = filename;
@@ -464,7 +788,18 @@
   const today = () => new Date().toISOString().slice(0, 10);
 
   // --- events ---
-  $("#drawBtn").addEventListener("click", draw);
+  $("#drawBtn").addEventListener("click", () => draw());
+  $("#reveal").addEventListener("click", hideReveal);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hideReveal(); });
+  if (DEMO){
+    const box = $("#demoBtns");
+    for (const n of DEFAULT_NAMES.concat(["*"])){
+      const b = el("button", "btn small", n === "*" ? "🎲 Casuale" : n); b.type = "button";
+      b.addEventListener("click", () => draw(n));
+      box.append(b);
+    }
+    $("#demoBar").hidden = false;
+  }
 
   $("#exportCsv").addEventListener("click", () => {
     if (!state.winners.length) return alert("Nessun vincitore da esportare.");
@@ -475,32 +810,17 @@
     }));
     download("vincitori-avvento-" + today() + ".csv", "﻿" + rows.map(r => r.map(esc).join(";")).join("\r\n"), "text/csv;charset=utf-8");
   });
-  $("#backup").addEventListener("click", () => {
-    download("avvento-backup-" + today() + ".json", JSON.stringify(state, null, 2), "application/json");
-  });
-  $("#restore").addEventListener("click", () => $("#restoreFile").click());
-  $("#restoreFile").addEventListener("change", async e => {
-    const f = e.target.files[0]; e.target.value = "";
-    if (!f) return;
-    try {
-      const data = normalize(JSON.parse(await f.text()));
-      if (!confirm("Sostituire i dati attuali con il backup?\n" + data.names.length + " partecipanti, " + data.winners.length + " vincitori.")) return;
-      state = data; freshId = null; selDay = defaultDay(); save(); render();
-    } catch (err) { alert("File di backup non valido."); }
-  });
-  $("#clearWinners").addEventListener("click", () => {
-    if (!state.winners.length) return;
-    if (!confirm("Cancellare TUTTO lo storico dei vincitori? Consiglio: fai prima un Backup.")) return;
-    state.winners = []; freshId = null; save(); render();
-  });
-  // keep several open tabs in sync
-  window.addEventListener("storage", e => { if (e.key === KEY && !drawing){ load(); render(); } });
+  $("#retryBtn").addEventListener("click", savePending);
+  // pick up draws made on another PC when coming back to the page
+  window.addEventListener("focus", () => refresh(false));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(false); });
 
+  initToken();
   load();
-  if (!storageOk) $("#warn").style.display = "block";
-  selDay = defaultDay();
   render();
+  refresh(true);
   snow();
+  decorations();
 })();
 </script>
 </body>
