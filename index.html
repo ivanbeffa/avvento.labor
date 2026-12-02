@@ -811,6 +811,8 @@
     download("vincitori-avvento-" + today() + ".csv", "﻿" + rows.map(r => r.map(esc).join(";")).join("\r\n"), "text/csv;charset=utf-8");
   });
   $("#retryBtn").addEventListener("click", savePending);
+  // a key pasted into a tab where the site was already open: pick it up without a reload
+  window.addEventListener("hashchange", () => { const had = token; initToken(); if (token !== had){ render(); refresh(true); } });
   // pick up draws made on another PC when coming back to the page
   window.addEventListener("focus", () => refresh(false));
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(false); });
