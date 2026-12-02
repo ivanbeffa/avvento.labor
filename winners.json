@@ -6,6 +6,13 @@
       "prize": "",
       "day": 1,
       "ts": 1796113500000
+    },
+    {
+      "id": "seed-claudio-c2",
+      "name": "Claudio",
+      "prize": "",
+      "day": 2,
+      "ts": 1796200200000
     }
   ]
 }
